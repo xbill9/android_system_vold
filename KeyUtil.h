@@ -52,6 +52,11 @@ const KeyGeneration neverGen();
 bool prepareKeyForUse(const KeyBuffer& lt_key, android::fscrypt::KeyType type,
                       KeyBuffer* kernel_key);
 
+// Return true if the kernel supports the ioctls to add/remove fscrypt keys
+// directly to/from the filesystem.  Kernels before 5.4 without the backport
+// (such as 4.9) only support the legacy global session keyring.
+bool isFsKeyringSupported(void);
+
 // Install a file-based encryption key to the kernel, for use by encrypted files
 // on the specified filesystem using the specified encryption policy version.
 //
